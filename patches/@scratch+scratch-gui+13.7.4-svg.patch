@@ -1,0 +1,331 @@
+diff --git a/node_modules/@scratch/scratch-gui/src/components/action-menu/icon--globe.svg b/node_modules/@scratch/scratch-gui/src/components/action-menu/icon--globe.svg
+new file mode 100644
+index 0000000..828bfe2
+--- /dev/null
++++ b/node_modules/@scratch/scratch-gui/src/components/action-menu/icon--globe.svg
+@@ -0,0 +1,5 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#4C97FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
++  <circle cx="12" cy="12" r="10"></circle>
++  <line x1="2" y1="12" x2="22" y2="12"></line>
++  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
++</svg>
+diff --git a/node_modules/@scratch/scratch-gui/src/components/menu-bar/logo.png b/node_modules/@scratch/scratch-gui/src/components/menu-bar/logo.png
+new file mode 100644
+index 0000000..16fd10c
+Binary files /dev/null and b/node_modules/@scratch/scratch-gui/src/components/menu-bar/logo.png differ
+diff --git a/node_modules/@scratch/scratch-gui/src/components/menu-bar/menu-bar.css b/node_modules/@scratch/scratch-gui/src/components/menu-bar/menu-bar.css
+index 68063fc..3800056 100644
+--- a/node_modules/@scratch/scratch-gui/src/components/menu-bar/menu-bar.css
++++ b/node_modules/@scratch/scratch-gui/src/components/menu-bar/menu-bar.css
+@@ -43,7 +43,7 @@
+     opacity: 0;
+ }
+ .scratch-logo {
+-    height:  1.6rem;
++    height:  2.5rem;
+     vertical-align: middle;
+ }
+ 
+diff --git a/node_modules/@scratch/scratch-gui/src/components/menu-bar/menu-bar.jsx b/node_modules/@scratch/scratch-gui/src/components/menu-bar/menu-bar.jsx
+index 8bdea08..28e4eae 100644
+--- a/node_modules/@scratch/scratch-gui/src/components/menu-bar/menu-bar.jsx
++++ b/node_modules/@scratch/scratch-gui/src/components/menu-bar/menu-bar.jsx
+@@ -88,8 +88,8 @@ import fileIcon from './icon--file.svg';
+ import editIcon from './icon--edit.svg';
+ import debugIcon from '../debug-modal/icons/icon--debug.svg';
+ 
+-import scratchLogo from './scratch-logo.svg';
+-import scratchLogoAndroid from './scratch-logo-android.svg';
++import scratchLogo from './logo.png';
++import scratchLogoAndroid from './logo.png';
+ import ninetiesLogo from './nineties_logo.svg';
+ import catLogo from './cat_logo.svg';
+ import prehistoricLogo from './prehistoric-logo.svg';
+diff --git a/node_modules/@scratch/scratch-gui/src/components/search-online-modal/search-online-modal.css b/node_modules/@scratch/scratch-gui/src/components/search-online-modal/search-online-modal.css
+new file mode 100644
+index 0000000..6012534
+--- /dev/null
++++ b/node_modules/@scratch/scratch-gui/src/components/search-online-modal/search-online-modal.css
+@@ -0,0 +1,66 @@
++@import "../../css/colors.css";
++@import "../../css/units.css";
++
++.modal-content {
++    width: 600px;
++    height: 500px;
++}
++
++.body {
++    padding: 1.5rem;
++    display: flex;
++    flex-direction: column;
++    height: 100%;
++    box-sizing: border-box;
++}
++
++.search-bar {
++    display: flex;
++    margin-bottom: 1rem;
++}
++
++.search-input {
++    flex: 1;
++    padding: 0.5rem;
++    font-size: 1rem;
++    border: 1px solid $ui-black-transparent;
++    border-radius: $space;
++    outline: none;
++}
++
++.search-button {
++    margin-left: 0.5rem;
++    padding: 0.5rem 1rem;
++    font-size: 1rem;
++    background-color: $motion-primary;
++    color: white;
++    border: none;
++    border-radius: $space;
++    cursor: pointer;
++}
++
++.search-button:hover {
++    background-color: $motion-transparent;
++}
++
++.results {
++    display: flex;
++    flex-wrap: wrap;
++    gap: 10px;
++    overflow-y: auto;
++    flex: 1;
++    justify-content: center;
++}
++
++.image-item {
++    width: 100px;
++    height: 100px;
++    object-fit: cover;
++    cursor: pointer;
++    border: 2px solid transparent;
++    border-radius: 4px;
++}
++
++.image-item:hover {
++    border-color: $motion-primary;
++}
+diff --git a/node_modules/@scratch/scratch-gui/src/components/search-online-modal/search-online-modal.jsx b/node_modules/@scratch/scratch-gui/src/components/search-online-modal/search-online-modal.jsx
+new file mode 100644
+index 0000000..8333f1b
+--- /dev/null
++++ b/node_modules/@scratch/scratch-gui/src/components/search-online-modal/search-online-modal.jsx
+@@ -0,0 +1,107 @@
++import React, {useState} from 'react';
++import PropTypes from 'prop-types';
++import Modal from '../../containers/modal.jsx';
++import styles from './search-online-modal.css';
++import Box from '../box/box.jsx';
++
++const SearchOnlineModal = props => {
++    const [query, setQuery] = useState('');
++    const [images, setImages] = useState([]);
++    const [loading, setLoading] = useState(false);
++
++    const handleSearch = async () => {
++        if (!query) return;
++        setLoading(true);
++        try {
++            // Fetch Google Images
++            const response = await fetch(`https://www.google.com/search?q=${encodeURIComponent(query)}&tbm=isch`, {
++                headers: {
++                    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3'
++                }
++            });
++            const text = await response.text();
++            
++            // Extract image URLs from HTML using regex (matching gstatic thumbnails)
++            const regex = /<img[^>]+src="([^">]+)"/g;
++            let match;
++            const fetchedImages = [];
++            while ((match = regex.exec(text)) !== null) {
++                const url = match[1];
++                if (url.startsWith('http') && !url.includes('tracking')) {
++                    fetchedImages.push(url);
++                }
++            }
++            
++            setImages(fetchedImages.slice(0, 20)); // Limit to 20 images
++        } catch (e) {
++            console.error('Failed to search images', e);
++        }
++        setLoading(false);
++    };
++
++    const handleImageClick = async (url) => {
++        try {
++            const response = await fetch(url);
++            const blob = await response.blob();
++            // Create a fake file object to reuse scratch's onFileUpload
++            const file = new File([blob], 'image.png', {type: 'image/png'});
++            props.onAddImage({
++                target: {
++                    files: [file]
++                }
++            });
++            props.onRequestClose();
++        } catch (e) {
++            console.error('Failed to download image', e);
++        }
++    };
++
++    return (
++        <Modal
++            className={styles.modalContent}
++            contentLabel="Search Online"
++            headerClassName={styles.header}
++            headerImage={null}
++            id="searchOnlineModal"
++            onRequestClose={props.onRequestClose}
++            title="Tìm kiếm Online"
++        >
++            <Box className={styles.body}>
++                <div className={styles.searchBar}>
++                    <input 
++                        type="text" 
++                        value={query} 
++                        onChange={e => setQuery(e.target.value)}
++                        onKeyDown={e => e.key === 'Enter' && handleSearch()}
++                        placeholder="Nhập từ khóa tìm kiếm..." 
++                        className={styles.searchInput}
++                    />
++                    <button onClick={handleSearch} className={styles.searchButton}>Tìm kiếm</button>
++                </div>
++                
++                <div className={styles.results}>
++                    {loading ? (
++                        <div>Đang tải...</div>
++                    ) : (
++                        images.map((url, i) => (
++                            <img 
++                                key={i} 
++                                src={url} 
++                                alt="result" 
++                                className={styles.imageItem} 
++                                onClick={() => handleImageClick(url)} 
++                            />
++                        ))
++                    )}
++                </div>
++            </Box>
++        </Modal>
++    );
++};
++
++SearchOnlineModal.propTypes = {
++    onRequestClose: PropTypes.func.isRequired,
++    onAddImage: PropTypes.func.isRequired
++};
++
++export default SearchOnlineModal;
+diff --git a/node_modules/@scratch/scratch-gui/src/components/sprite-selector/sprite-selector.jsx b/node_modules/@scratch/scratch-gui/src/components/sprite-selector/sprite-selector.jsx
+index 7f8a5fc..209bd3e 100644
+--- a/node_modules/@scratch/scratch-gui/src/components/sprite-selector/sprite-selector.jsx
++++ b/node_modules/@scratch/scratch-gui/src/components/sprite-selector/sprite-selector.jsx
+@@ -1,5 +1,5 @@
+ import PropTypes from 'prop-types';
+-import React from 'react';
++import React, {useState} from 'react';
+ import {defineMessages, useIntl} from 'react-intl';
+ 
+ import Box from '../box/box.jsx';
+@@ -16,6 +16,8 @@ import paintIcon from '../action-menu/icon--paint.svg';
+ import spriteIcon from '../action-menu/icon--sprite.svg';
+ import surpriseIcon from '../action-menu/icon--surprise.svg';
+ import searchIcon from '../action-menu/icon--search.svg';
++import globeIcon from '../action-menu/icon--globe.svg';
++import SearchOnlineModal from '../search-online-modal/search-online-modal.jsx';
+ 
+ const messages = defineMessages({
+     addSpriteFromLibrary: {
+@@ -69,6 +71,7 @@ const SpriteSelectorComponent = function (props) {
+         ...componentProps
+     } = props;
+     const intl = useIntl();
++    const [searchModalOpen, setSearchModalOpen] = useState(false);
+     let selectedSprite = sprites[selectedId];
+     let spriteInfoDisabled = false;
+     if (typeof selectedSprite === 'undefined') {
+@@ -136,12 +139,22 @@ const SpriteSelectorComponent = function (props) {
+                         title: intl.formatMessage(messages.addSpriteFromLibrary),
+                         img: searchIcon,
+                         onClick: onNewSpriteClick
++                    }, {
++                        title: 'Tìm kiếm Online',
++                        img: globeIcon,
++                        onClick: () => setSearchModalOpen(true)
+                     }
+                 ]}
+                 title={intl.formatMessage(messages.addSpriteFromLibrary)}
+                 tooltipPlace={isRtl(intl.locale) ? 'right' : 'left'}
+                 onClick={onNewSpriteClick}
+             />
++            {searchModalOpen && (
++                <SearchOnlineModal
++                    onRequestClose={() => setSearchModalOpen(false)}
++                    onAddImage={onSpriteUpload}
++                />
++            )}
+         </Box>
+     );
+ };
+diff --git a/node_modules/@scratch/scratch-gui/src/components/stage-selector/stage-selector.jsx b/node_modules/@scratch/scratch-gui/src/components/stage-selector/stage-selector.jsx
+index 0b104b2..3579f0f 100644
+--- a/node_modules/@scratch/scratch-gui/src/components/stage-selector/stage-selector.jsx
++++ b/node_modules/@scratch/scratch-gui/src/components/stage-selector/stage-selector.jsx
+@@ -1,6 +1,6 @@
+ import classNames from 'classnames';
+ import PropTypes from 'prop-types';
+-import React from 'react';
++import React, {useState} from 'react';
+ import {defineMessages, FormattedMessage, useIntl} from 'react-intl';
+ 
+ import Box from '../box/box.jsx';
+@@ -13,6 +13,8 @@ import fileUploadIcon from '../action-menu/icon--file-upload.svg';
+ import paintIcon from '../action-menu/icon--paint.svg';
+ import surpriseIcon from '../action-menu/icon--surprise.svg';
+ import searchIcon from '../action-menu/icon--search.svg';
++import globeIcon from '../action-menu/icon--globe.svg';
++import SearchOnlineModal from '../search-online-modal/search-online-modal.jsx';
+ 
+ const messages = defineMessages({
+     addBackdropFromLibrary: {
+@@ -58,6 +60,7 @@ const StageSelector = props => {
+         ...componentProps
+     } = props;
+     const intl = useIntl();
++    const [searchModalOpen, setSearchModalOpen] = useState(false);
+     return (
+         <Box
+             className={classNames(styles.stageSelector, {
+@@ -119,12 +122,22 @@ const StageSelector = props => {
+                         title: intl.formatMessage(messages.addBackdropFromLibrary),
+                         img: searchIcon,
+                         onClick: onNewBackdropClick
++                    }, {
++                        title: 'Tìm kiếm Online',
++                        img: globeIcon,
++                        onClick: () => setSearchModalOpen(true)
+                     }
+                 ]}
+                 title={intl.formatMessage(messages.addBackdropFromLibrary)}
+                 tooltipPlace={isRtl(intl.locale) ? 'right' : 'left'}
+                 onClick={onNewBackdropClick}
+             />
++            {searchModalOpen && (
++                <SearchOnlineModal
++                    onRequestClose={() => setSearchModalOpen(false)}
++                    onAddImage={onBackdropFileUpload}
++                />
++            )}
+         </Box>
+     );
+ };

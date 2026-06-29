@@ -1,0 +1,42 @@
+/* Override Menu Bar Colors */
+[class*="menu-bar_menu-bar_"] {
+    background-color: #FFFFFF !important;
+    color: #4C97FF !important;
+}
+
+[class*="menu-bar_menu-bar-item_"] {
+    color: #4C97FF !important;
+}
+
+[class*="menu-bar_menu-bar-item_"] img:not([class*="menu-bar_scratch-logo_"]):not([class*="menu-bar_profile-icon_"]) {
+    filter: invert(53%) sepia(34%) saturate(1335%) hue-rotate(188deg) brightness(101%) contrast(103%) !important;
+}
+
+[class*="menu-bar_menu-bar-item_"] svg {
+    fill: #4C97FF !important;
+}
+
+[class*="menu-bar_menu-bar-item_"]:hover,
+[class*="menu-bar_active_"] {
+    background-color: hsla(0,0%,0%,0.15) !important;
+}
+
+[class*="project-title-input_title-field_"] {
+    background-color: hsla(0,0%,0%,0.05) !important;
+    color: #4C97FF !important;
+}
+
+[class*="project-title-input_title-field_"]::placeholder {
+    color: #4C97FF !important;
+    opacity: 0.6 !important;
+}
+
+[class*="project-title-input_title-field_"]:hover {
+    background-color: hsla(0,0%,0%,0.1) !important;
+}
+
+[class*="project-title-input_title-field_"]:focus {
+    background-color: #FFFFFF !important;
+    color: #575E75 !important;
+    box-shadow: 0 0 0 0.25rem hsla(0,0%,0%,0.1) !important;
+}

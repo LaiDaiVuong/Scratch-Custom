@@ -1,0 +1,465 @@
+/* ====== Sidebar root ====== */
+.sidebarRoot {
+    width: 320px;
+    height: 100vh;
+    background: #13151f;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    overflow: visible;
+}
+
+.sidebarInner {
+    width: 320px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+/* ====== Toggle Tab ====== */
+.toggleTab {
+    position: fixed;
+    left: -28px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10001;
+    background: linear-gradient(160deg, #4C97FF 0%, #2d6fd6 100%);
+    color: white;
+    border: none;
+    border-radius: 0 12px 12px 0;
+    padding: 14px 10px 14px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    box-shadow: 3px 2px 18px rgba(76, 151, 255, 0.5);
+    transition: left 0.32s cubic-bezier(0.4, 0, 0.2, 1), background 0.15s;
+    user-select: none;
+    min-width: 36px;
+}
+.toggleTab:hover {
+    background: linear-gradient(160deg, #5AABFF 0%, #3d7fe6 100%);
+    left: 0;
+}
+.toggleTabOpen, .toggleTabOpen:hover { 
+    left: 292px; 
+    border-radius: 12px;
+}
+
+.tabIcon { width: 18px; height: 18px; flex-shrink: 0; }
+.tabLabel {
+    writing-mode: vertical-lr;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    font-family: inherit;
+    line-height: 1;
+}
+.tabArrow { font-size: 9px; opacity: 0.75; }
+
+/* ====== Header ====== */
+.sidebarHeader {
+    background: linear-gradient(135deg, #4C97FF 0%, #2d63cc 100%);
+    padding: 16px 16px 13px;
+    flex-shrink: 0;
+}
+.sidebarHeaderTop {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 3px;
+}
+.sidebarSubtitle {
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 11px;
+    margin: 0;
+    letter-spacing: 0.3px;
+}
+
+/* ====== Accordion list ====== */
+.accordionList {
+    flex: 1;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(76, 151, 255, 0.3) transparent;
+}
+.accordionList::-webkit-scrollbar { width: 4px; }
+.accordionList::-webkit-scrollbar-thumb {
+    background: rgba(76, 151, 255, 0.3);
+    border-radius: 2px;
+}
+
+.lessonNavTitle {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.28);
+    padding: 14px 16px 8px;
+}
+
+/* ====== Accordion item ====== */
+.accordionItem {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.accordionHeader {
+    width: 100%;
+    background: none;
+    border: none;
+    border-left: 3px solid transparent;
+    padding: 10px 14px 10px 13px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.65);
+    text-align: left;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.accordionHeader:hover {
+    background: rgba(76, 151, 255, 0.08);
+    color: rgba(255, 255, 255, 0.9);
+}
+.accordionHeaderActive {
+    background: rgba(76, 151, 255, 0.14);
+    border-left-color: #4C97FF;
+    color: white;
+}
+
+.accordionIcon { font-size: 18px; flex-shrink: 0; line-height: 1; }
+
+.accordionText {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 2px;
+}
+.accordionNum {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.3);
+}
+.accordionHeaderActive .accordionNum { color: rgba(76, 151, 255, 0.8); }
+
+.accordionTitle {
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.accordionChevron {
+    font-size: 20px;
+    line-height: 1;
+    opacity: 0.4;
+    flex-shrink: 0;
+    transition: transform 0.22s ease;
+}
+.accordionChevronOpen {
+    transform: rotate(90deg);
+    opacity: 0.7;
+}
+
+/* ====== Accordion body ====== */
+.accordionBody {
+    background: rgba(0, 0, 0, 0.2);
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* ====== Theory/Exercise tabs ====== */
+.tabs {
+    display: flex;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 0 8px;
+}
+.tab {
+    flex: 1;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 9px 6px 8px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: color 0.15s, border-color 0.15s;
+    letter-spacing: 0.3px;
+}
+.tab:hover { color: rgba(255, 255, 255, 0.75); }
+.tabActive {
+    color: #4C97FF;
+    border-bottom-color: #4C97FF;
+}
+
+/* ====== Tab content ====== */
+.tabContent {
+    padding: 14px 15px 18px;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+/* ====== Theory sections ====== */
+.section { margin-bottom: 16px; }
+
+.sectionTitle {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #5AABFF;
+    margin: 0 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+.sectionNum {
+    background: #4C97FF;
+    color: white;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.tabContent p {
+    font-size: 11.5px;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.62);
+    margin: 0 0 8px;
+}
+.tabContent ol, .tabContent ul {
+    margin: 0 0 9px;
+    padding-left: 17px;
+    font-size: 11.5px;
+    line-height: 1.9;
+    color: rgba(255, 255, 255, 0.75);
+}
+.tabContent strong { color: rgba(255,255,255,0.92); font-weight: 600; }
+.tabContent em { font-style: italic; opacity: 0.85; }
+
+code {
+    background: rgba(76, 151, 255, 0.16);
+    color: #7EC8FF;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 10.5px;
+}
+
+/* ====== Tip / Warning ====== */
+.tip, .warning {
+    display: flex;
+    gap: 7px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    line-height: 1.5;
+    margin-top: 8px;
+}
+.tip {
+    background: rgba(76, 151, 255, 0.09);
+    border: 1px solid rgba(76, 151, 255, 0.2);
+    color: rgba(255, 255, 255, 0.72);
+}
+.warning {
+    background: rgba(255, 180, 0, 0.07);
+    border: 1px solid rgba(255, 180, 0, 0.2);
+    color: rgba(255, 215, 120, 0.88);
+}
+.tipIcon { font-size: 14px; flex-shrink: 0; line-height: 1.5; }
+
+/* ====== Exercise cards ====== */
+.exerciseIntro {
+    font-size: 11px !important;
+    color: rgba(255,255,255,0.45) !important;
+    margin-bottom: 12px !important;
+    font-style: italic;
+}
+
+.exerciseCard {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 8px;
+    padding: 11px 12px;
+    margin-bottom: 10px;
+}
+.exerciseCard:last-child { margin-bottom: 0; }
+
+.exerciseHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+.exerciseNum {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #FF8C1A;
+}
+.exerciseBadge {
+    color: #FF8C1A;
+    font-size: 10px;
+    opacity: 0.6;
+}
+
+.exerciseTitle {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    color: white !important;
+    margin: 0 0 5px !important;
+    line-height: 1.3 !important;
+}
+
+.exerciseDesc {
+    font-size: 11px !important;
+    color: rgba(255,255,255,0.62) !important;
+    margin: 0 0 8px !important;
+    line-height: 1.55 !important;
+}
+
+.exerciseHint {
+    display: flex;
+    gap: 6px;
+    font-size: 10.5px;
+    color: rgba(255, 200, 80, 0.75);
+    background: rgba(255, 180, 0, 0.06);
+    border-radius: 5px;
+    padding: 5px 8px;
+}
+.exerciseHint em { font-style: normal; font-weight: 600; }
+
+/* ====== Tutorial banner ====== */
+.tutorialBanner {
+    background: linear-gradient(135deg, rgba(76,151,255,0.12) 0%, rgba(76,151,255,0.05) 100%);
+    border: 1px solid rgba(76,151,255,0.22);
+    border-radius: 10px;
+    padding: 12px 12px 10px;
+    margin-bottom: 14px;
+}
+
+.tutorialBannerLabel {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: rgba(76,151,255,0.85);
+    margin-bottom: 9px;
+}
+
+.tutorialButtons {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.startTutorialBtn {
+    background: linear-gradient(135deg, var(--btn-color, #4C97FF) 0%, color-mix(in srgb, var(--btn-color, #4C97FF) 70%, #000) 100%);
+    border: none;
+    color: white;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 9px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+    letter-spacing: 0.3px;
+}
+
+.startTutorialBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    filter: brightness(1.1);
+}
+
+.startTutorialBtn:active {
+    transform: translateY(0);
+}
+
+/* ====== Theory Details Toggle ====== */
+.theoryDetailsToggle {
+    display: flex;
+    justify-content: center;
+    margin: 10px 0;
+}
+
+.detailsToggleBtn {
+    background: rgba(76, 151, 255, 0.1);
+    border: 1px solid rgba(76, 151, 255, 0.3);
+    color: #5AABFF;
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    font-family: inherit;
+}
+
+.detailsToggleBtn:hover {
+    background: rgba(76, 151, 255, 0.2);
+    color: #7EC8FF;
+}
+
+.theoryDetailsContent {
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ====== Lesson Navigation ====== */
+.lessonNavigation {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    padding: 15px 30px 15px 30px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.lessonNavBtn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.8);
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+}
+
+.lessonNavBtn:hover:not(:disabled) {
+    background: rgba(76, 151, 255, 0.2);
+    border-color: rgba(76, 151, 255, 0.4);
+    color: white;
+}
+
+.lessonNavBtn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
